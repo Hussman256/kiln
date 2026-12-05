@@ -2,3 +2,4 @@ target/
 .env
 *.mp4
 cdk-breez/scripts/
+posts/

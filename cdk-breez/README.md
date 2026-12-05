@@ -104,12 +104,6 @@ All settings are environment variables; see [`.env.example`](.env.example).
 | `check_incoming_payment_status` | `fetch_htlc_payments` + `get_payment` (completed only) |
 | `check_outgoing_payment` | `fetch_htlc_payments` + `get_payment`, falling back to the HTLC status |
 
-## To verify during testing
-
-- `Payment.amount` for a Lightning send excludes fees (the code adds `fees` to get `total_spent`).
-- `fetch_htlc_payments` returns received Lightning payments by payment hash, as its documentation says.
-- Behaviour when an invoice's payee is another Spark wallet (`prefer_spark = false` is set).
-
 ## License
 
 MIT

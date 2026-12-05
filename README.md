@@ -1,42 +1,38 @@
 # kiln
 
-**Fire up a Cashu mint without a Lightning node, managed from a phone.**
+**Fire up a Cashu mint without running a Lightning node.**
 
-![cdk-breez architecture](cdk-breez/docs/architecture.png)
+![kiln architecture](cdk-breez/docs/architecture.png)
 
-The goal is to make it easy for communities, events and circular economies to run their own Cashu mint,
-with no Lightning node, managed from a phone.
+Cashu gives a community private, instant ecash. The catch is the mint: it needs Lightning, and
+Lightning has meant a node, channels, inbound liquidity and someone keeping it all online. That's
+why a few dozen mints exist instead of thousands.
 
-## Why
+kiln removes the node. A stock [CDK](https://github.com/cashubtc/cdk) mint gets its Lightning from
+the [Breez SDK](https://sdk-doc-spark.breez.technology/), self-custodial and controlled by the
+operator's own 12 words. Nothing to open, balance or babysit.
 
-- Cashu's tooling and wallets are maturing fast (CDK, cashu-ts, Coco, Minibits, cashu.me, Macadamia,
-  Numo POS), but there are only about 58 known mints, roughly 33 of them online (cashumints.space,
-  September 2026).
-- Running a mint today means running a Lightning node or relying on a custodial service. No CDK
-  backend uses Breez.
-- Breez SDK (Spark) gives self-custodial Lightning with no node. Combined with CDK, a mint becomes
-  something a community can actually run.
+## What works today
 
-## Roadmap
+On regtest, with an unmodified `cdk-mintd` and the cashu.me wallet:
 
-1. **[`cdk-breez`](cdk-breez/)**: Breez payment backend for CDK mints. *Working on regtest.*
-2. **End-to-end demo**: stock `cdk-mintd` + `cdk-breez-processor`. *Done on regtest:* cashu.me
-   minted 1,000 sats of ecash by paying the mint's invoice, then melted 500 back out to an external
-   Lightning invoice. Next: mainnet with small limits, and Minibits.
-3. **Mobile operator app**: set up a mint, see reserves against outstanding ecash, set limits, publish
-   proof of liabilities, get alerts. Flutter or React Native on CDK's bindings.
-4. **Distribution**: upstream `cdk-breez` to CDK or publish it as a crate, package for Umbrel and
-   Start9, apply for an OpenSats grant.
+- **Deposit:** cashu.me paid the mint's Lightning invoice and received 1,000 sats of ecash.
+- **Withdrawal:** cashu.me melted ecash to pay an outside 500 sat invoice, and got the unused fee
+  reserve back.
+- **Paying twice:** a second melt of the same invoice was refused, and no funds moved.
 
-## Not building (already exists)
+The piece that makes this work is [`cdk-breez`](cdk-breez/), a Breez payment backend for CDK mints.
+Setup and the full test status are in its README.
 
-- Consumer wallets with ecash and Lightning: Zeus already auto-sweeps ecash to self-custody.
-- Merchant POS: Numo already handles NFC tap-to-pay and BTCPay integration.
+## What's next
+
+- Mainnet, with small limits
+- More wallets: Minibits, Macadamia
+- A phone app to run your mint: setup, reserves against outstanding ecash, limits and alerts
 
 ## Status
 
-Early and in development. **Do not use with real funds yet.** See
-[cdk-breez/README.md](cdk-breez/README.md) for exactly what is tested.
+Early. **Don't put real funds in it yet.**
 
 ## License
 

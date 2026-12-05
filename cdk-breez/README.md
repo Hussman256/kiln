@@ -43,7 +43,7 @@ Prerequisites: a recent stable Rust toolchain, and a Breez API key for mainnet
 ([request one free](https://breez.technology/request-api-key/)).
 
 ```sh
-git clone https://github.com/Hussman256/mintkit && cd mintkit/cdk-breez
+git clone https://github.com/Hussman256/kiln && cd kiln/cdk-breez
 
 # 1. Configure
 cp .env.example .env        # then set CDK_BREEZ_MNEMONIC, and CDK_BREEZ_API_KEY for mainnet

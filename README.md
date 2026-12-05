@@ -1,6 +1,6 @@
-# mintkit
+# kiln
 
-**A community mint kit: run a Cashu mint without a Lightning node, managed from a phone.**
+**Fire up a Cashu mint without a Lightning node, managed from a phone.**
 
 ![cdk-breez architecture](cdk-breez/docs/architecture.png)
 

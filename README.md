@@ -14,12 +14,12 @@ operator's own 12 words. Nothing to open, balance or babysit.
 
 ## What works today
 
-On regtest, with an unmodified `cdk-mintd` and the cashu.me wallet:
+On regtest, with an unmodified `cdk-mintd`:
 
 - **Deposit:** cashu.me paid the mint's Lightning invoice and received 1,000 sats of ecash.
 - **Withdrawal:** cashu.me melted ecash to pay an outside 500 sat invoice, and got the unused fee
   reserve back.
-- **Paying twice:** a second melt of the same invoice was refused, and no funds moved.
+- **Paying twice:** tested with `cdk-cli`, a second melt of the same invoice was refused, and no funds moved.
 
 The piece that makes this work is [`cdk-breez`](cdk-breez/), a Breez payment backend for CDK mints.
 Setup and the full test status are in its README.

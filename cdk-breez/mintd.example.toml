@@ -1,0 +1,33 @@
+# Minimal cdk-mintd (v0.18.x) config that uses cdk-breez for Lightning.
+# Start cdk-breez-processor first, then: cdk-mintd --config mintd.example.toml
+
+[info]
+url = "http://127.0.0.1:8085/"
+listen_host = "127.0.0.1"
+listen_port = 8085
+# The mint's ecash signing keys. Use a different mnemonic from CDK_BREEZ_MNEMONIC.
+mnemonic = "env:CDK_MINTD_MNEMONIC"
+
+[mint_info]
+name = "My community mint"
+description = "A Cashu mint powered by Breez: no Lightning node required"
+
+[database]
+engine = "sqlite"
+
+[payment_backend]
+backend = "grpcprocessor"
+unit = "sat"
+# Keep limits low while the mint is new.
+min_mint = 1
+max_mint = 100000
+min_melt = 1
+max_melt = 100000
+
+[grpc_processor]
+supported_units = ["sat"]
+address = "127.0.0.1"
+port = 50051
+# Plaintext is fine on the same machine. For anything else, set up mTLS:
+# tls_dir = "/path/to/tls"   # ca.pem, client.pem, client.key
+allow_insecure = true

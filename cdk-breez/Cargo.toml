@@ -1,0 +1,33 @@
+[package]
+name = "cdk-breez"
+version = "0.1.0"
+edition = "2021"
+description = "Breez SDK (Spark) payment backend for CDK Cashu mints: run a mint without running a Lightning node"
+license = "MIT"
+readme = "README.md"
+
+[lib]
+name = "cdk_breez"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cdk-breez-processor"
+path = "src/bin/cdk-breez-processor.rs"
+
+[dependencies]
+# Pinned to released versions. Bump both together and re-run the tests.
+cdk-common = { git = "https://github.com/cashubtc/cdk", tag = "v0.18.4", default-features = false, features = ["mint", "grpc"] }
+cdk-payment-processor = { git = "https://github.com/cashubtc/cdk", tag = "v0.18.4", default-features = false }
+breez-sdk-spark = { git = "https://github.com/breez/spark-sdk", tag = "0.29.0", features = ["sqlite"] }
+
+anyhow = "1"
+async-trait = "0.1"
+bip39 = { version = "2", features = ["rand"] }
+dotenvy = "0.15"
+futures = "0.3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "signal", "time"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tokio-util = "0.7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

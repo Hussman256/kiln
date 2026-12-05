@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <!-- cdk-breez architecture diagram. MIT licensed, like the rest of the project. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#121821"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6e7681"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f5a623"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="800" y="118" text-anchor="middle" font-size="54" font-weight="700" fill="#e6edf3">Run a Cashu mint without a Lightning node</text>
+  <text x="800" y="166" text-anchor="middle" font-size="26" fill="#8b949e">cdk-breez connects a stock CDK mint to the Breez SDK (Spark)</text>
+
+  <!-- Row labels -->
+  <g font-size="16" font-weight="600" fill="#6e7681" letter-spacing="2" text-anchor="middle">
+    <text x="174" y="300">USERS</text>
+    <text x="487" y="300">MINT</text>
+    <text x="800" y="300" fill="#f5a623">NEW · OPEN SOURCE</text>
+    <text x="1113" y="300">PAYMENTS</text>
+    <text x="1426" y="300">NETWORK</text>
+  </g>
+
+  <!-- Boxes -->
+  <g>
+    <rect x="56" y="320" width="236" height="200" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="174" y="390" text-anchor="middle" font-size="28" font-weight="700" fill="#e6edf3">Cashu wallets</text>
+    <text x="174" y="432" text-anchor="middle" font-size="19" fill="#8b949e">Minibits · cashu.me</text>
+    <text x="174" y="460" text-anchor="middle" font-size="19" fill="#8b949e">Macadamia</text>
+    <text x="174" y="488" text-anchor="middle" font-size="19" fill="#8b949e">Numo POS</text>
+
+    <rect x="369" y="320" width="236" height="200" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="487" y="390" text-anchor="middle" font-size="28" font-weight="700" fill="#e6edf3">cdk-mintd</text>
+    <text x="487" y="432" text-anchor="middle" font-size="19" fill="#8b949e">Stock CDK mint</text>
+    <text x="487" y="460" text-anchor="middle" font-size="19" fill="#8b949e">no fork needed</text>
+    <text x="487" y="488" text-anchor="middle" font-size="19" fill="#8b949e">issues ecash</text>
+
+    <rect x="682" y="320" width="236" height="200" rx="18" fill="#251c0e" stroke="#f5a623" stroke-width="3"/>
+    <text x="800" y="390" text-anchor="middle" font-size="30" font-weight="700" fill="#f5a623">cdk-breez</text>
+    <text x="800" y="432" text-anchor="middle" font-size="19" fill="#e6c48a">Payment backend</text>
+    <text x="800" y="460" text-anchor="middle" font-size="19" fill="#e6c48a">safe melts, no</text>
+    <text x="800" y="488" text-anchor="middle" font-size="19" fill="#e6c48a">double payments</text>
+
+    <rect x="995" y="320" width="236" height="200" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="1113" y="390" text-anchor="middle" font-size="28" font-weight="700" fill="#e6edf3">Breez SDK</text>
+    <text x="1113" y="432" text-anchor="middle" font-size="19" fill="#8b949e">Spark, nodeless</text>
+    <text x="1113" y="460" text-anchor="middle" font-size="19" fill="#8b949e">self-custodial:</text>
+    <text x="1113" y="488" text-anchor="middle" font-size="19" fill="#8b949e">operator holds keys</text>
+
+    <rect x="1308" y="320" width="236" height="200" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="1426" y="390" text-anchor="middle" font-size="28" font-weight="700" fill="#e6edf3">Lightning</text>
+    <text x="1426" y="432" text-anchor="middle" font-size="19" fill="#8b949e">pay and receive</text>
+    <text x="1426" y="460" text-anchor="middle" font-size="19" fill="#8b949e">with any wallet</text>
+    <text x="1426" y="488" text-anchor="middle" font-size="19" fill="#8b949e">or node</text>
+  </g>
+
+  <!-- Arrows (two-way flows) -->
+  <g stroke-width="3" fill="none">
+    <line x1="302" y1="420" x2="359" y2="420" stroke="#6e7681" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+    <line x1="615" y1="420" x2="672" y2="420" stroke="#f5a623" marker-end="url(#arrowAccent)" marker-start="url(#arrowAccent)"/>
+    <line x1="928" y1="420" x2="985" y2="420" stroke="#f5a623" marker-end="url(#arrowAccent)" marker-start="url(#arrowAccent)"/>
+    <line x1="1241" y1="420" x2="1298" y2="420" stroke="#6e7681" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  </g>
+  <g font-size="15" fill="#8b949e" text-anchor="middle">
+    <text x="330" y="400">HTTP</text>
+    <text x="643" y="400" fill="#f5a623">gRPC</text>
+    <text x="956" y="400" fill="#f5a623">Rust SDK</text>
+    <text x="1269" y="400">Lightning</text>
+  </g>
+
+  <!-- Before / after -->
+  <rect x="56" y="610" width="720" height="204" rx="18" fill="#1a1214" stroke="#4d2a2e" stroke-width="2"/>
+  <text x="96" y="660" font-size="24" font-weight="700" fill="#f0a3a3">Running a mint used to mean</text>
+  <g font-size="22" fill="#c9d1d9">
+    <text x="96" y="708"><tspan fill="#f85149" font-weight="700">✕</tspan>  running a Lightning node</text>
+    <text x="96" y="748"><tspan fill="#f85149" font-weight="700">✕</tspan>  opening channels, buying inbound liquidity</text>
+    <text x="96" y="788"><tspan fill="#f85149" font-weight="700">✕</tspan>  or trusting a custodial service</text>
+  </g>
+
+  <rect x="824" y="610" width="720" height="204" rx="18" fill="#0f1a13" stroke="#24452e" stroke-width="2"/>
+  <text x="864" y="660" font-size="24" font-weight="700" fill="#7ee2a0">With cdk-breez</text>
+  <g font-size="22" fill="#c9d1d9">
+    <text x="864" y="708"><tspan fill="#3fb950" font-weight="700">✓</tspan>  a small server or home node is enough</text>
+    <text x="864" y="748"><tspan fill="#3fb950" font-weight="700">✓</tspan>  no channels, no liquidity management</text>
+    <text x="864" y="788"><tspan fill="#3fb950" font-weight="700">✓</tspan>  reserves stay self-custodial (your 12 words)</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="800" y="868" text-anchor="middle" font-size="20" fill="#6e7681">Open source (MIT)  ·  early and in development, not for real funds yet  ·  building in public 🥜⚡</text>
+</svg>

@@ -1,0 +1,5 @@
+/target
+.env
+breez-data/
+*.sqlite
+*.sqlite-*

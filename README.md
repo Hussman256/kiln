@@ -2,6 +2,11 @@
 
 **Fire up a Cashu mint without running a Lightning node.**
 
+> **Note:** for a supported Spark backend, use the official
+> [`cdk-payment-processors`](https://github.com/cashubtc/cdk-payment-processors) Spark processor,
+> maintained by the Cashu team. kiln is an independent experiment built on the high-level
+> `breez-sdk-spark` before I knew that processor existed. It is not maintained as an alternative.
+
 ![kiln architecture](cdk-breez/docs/architecture.png)
 
 Cashu gives a community private, instant ecash. The catch is the mint: it needs Lightning, and
@@ -24,15 +29,9 @@ On regtest, with an unmodified `cdk-mintd`:
 The piece that makes this work is [`cdk-breez`](cdk-breez/), a Breez payment backend for CDK mints.
 Setup and the full test status are in its README.
 
-## What's next
-
-- Mainnet, with small limits
-- More wallets: Minibits, Macadamia
-- A phone app to run your mint: setup, reserves against outstanding ecash, limits and alerts
-
 ## Status
 
-Early. **Don't put real funds in it yet.**
+Experimental, regtest only. **Don't put real funds in it.**
 
 ## License
 

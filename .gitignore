@@ -3,3 +3,4 @@ target/
 *.mp4
 cdk-breez/scripts/
 posts/
+MEMORY.md
